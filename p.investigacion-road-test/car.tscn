@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bg5fr05gkeq5c"]
+
+[ext_resource type="Script" uid="uid://u5k4otwasb2v" path="res://car.gd" id="1_uoj53"]
+[ext_resource type="Texture2D" uid="uid://n7xgryc8s1pr" path="res://PixelCars/sprite/370z.png" id="2_uoj53"]
+[ext_resource type="Texture2D" uid="uid://c4oo8coqfraj" path="res://PixelCars/sprite/500x.png" id="3_mjudg"]
+[ext_resource type="Texture2D" uid="uid://c2dy4puup5s77" path="res://PixelCars/sprite/A4.png" id="4_lpol0"]
+[ext_resource type="Texture2D" uid="uid://bg12yrxh1l5u0" path="res://PixelCars/sprite/Beetle.png" id="5_u5era"]
+[ext_resource type="Texture2D" uid="uid://ckdhfdgvs3e04" path="res://PixelCars/sprite/F1.png" id="6_uhg3g"]
+[ext_resource type="Texture2D" uid="uid://fkkpkwjidohm" path="res://PixelCars/sprite/DB9.png" id="7_tssvf"]
+[ext_resource type="Texture2D" uid="uid://6rm63r7026uc" path="res://PixelCars/sprite/Polo.png" id="8_2s4w4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
+size = Vector2(114, 239)
+
+[node name="car" type="CharacterBody2D" unique_id=1198216557 groups=["cars"]]
+collision_layer = 2
+script = ExtResource("1_uoj53")
+car_sprites = [ExtResource("2_uoj53"), ExtResource("3_mjudg"), ExtResource("4_lpol0"), ExtResource("5_u5era"), ExtResource("6_uhg3g"), ExtResource("7_tssvf"), ExtResource("8_2s4w4")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383551095]
+position = Vector2(-1, 2.5)
+shape = SubResource("RectangleShape2D_j1fpl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1044761968]
+texture_filter = 1
+position = Vector2(0, 1.0000038)
+scale = Vector2(5, 5)
+texture = ExtResource("2_uoj53")
+
+[node name="rays" type="Node2D" parent="." unique_id=32413136]
+
+[node name="Ray_0" type="RayCast2D" parent="rays" unique_id=1848384691]
+target_position = Vector2(500, 0)
+collide_with_areas = true
+
+[node name="Ray_45" type="RayCast2D" parent="rays" unique_id=134994620]
+target_position = Vector2(353.55, -353.55)
+
+[node name="Ray_90" type="RayCast2D" parent="rays" unique_id=364840936]
+target_position = Vector2(0, -500)
+
+[node name="Ray_135" type="RayCast2D" parent="rays" unique_id=1839628110]
+target_position = Vector2(-353.55, -353.55)
+
+[node name="Ray_180" type="RayCast2D" parent="rays" unique_id=1169924724]
+target_position = Vector2(-500, 0)

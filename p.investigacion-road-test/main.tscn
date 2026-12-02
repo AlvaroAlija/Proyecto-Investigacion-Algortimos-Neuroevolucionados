@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d3ld6tmcfcr05"]
+
+[ext_resource type="Script" uid="uid://bmsx1wtlqm8i" path="res://population_manager.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bg5fr05gkeq5c" path="res://car.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bjref3ky1qwdi" path="res://track_01.tscn" id="3_h2yge"]
+
+[node name="main" type="Node2D" unique_id=34138163]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=205249996]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1110969700]
+offset_left = 11.0
+offset_top = 18.0
+offset_right = 148.0
+offset_bottom = 76.0
+
+[node name="nextgen" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=444568398]
+layout_mode = 2
+text = "Next Generation"
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1023107475]
+layout_mode = 2
+
+[node name="population_manager" type="Node" parent="." unique_id=266774833]
+script = ExtResource("1_ig7tw")
+car_scene = ExtResource("2_0xm2m")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=551020166]
+position = Vector2(1133, -793)
+zoom = Vector2(0.15, 0.15)
+
+[node name="track_01" parent="." unique_id=1800729622 instance=ExtResource("3_h2yge")]
+position = Vector2(-189, -13)
