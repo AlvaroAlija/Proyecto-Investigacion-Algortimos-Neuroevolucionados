@@ -2,14 +2,14 @@
 
 importer="csv_translation"
 type="Translation"
-uid="uid://ckgtvpicoupsb"
+uid="uid://mw6k58t3cuo3"
 
 [deps]
 
-files=["res://resultados/resultados_simulaciones.generation.translation", "res://resultados/resultados_simulaciones.best.translation", "res://resultados/resultados_simulaciones.avg.translation", "res://resultados/resultados_simulaciones.max.translation", "res://resultados/resultados_simulaciones.duration.translation"]
+files=["res://resultados/resultados_simulaciones.generation.translation", "res://resultados/resultados_simulaciones.best.translation", "res://resultados/resultados_simulaciones.avg.translation", "res://resultados/resultados_simulaciones.duration.translation", "res://resultados/resultados_simulaciones.hidden.translation", "res://resultados/resultados_simulaciones.output.translation", "res://resultados/resultados_simulaciones.output.translation"]
 
 source_file="res://resultados/resultados_simulaciones.csv"
-dest_files=["res://resultados/resultados_simulaciones.generation.translation", "res://resultados/resultados_simulaciones.best.translation", "res://resultados/resultados_simulaciones.avg.translation", "res://resultados/resultados_simulaciones.max.translation", "res://resultados/resultados_simulaciones.duration.translation"]
+dest_files=["res://resultados/resultados_simulaciones.generation.translation", "res://resultados/resultados_simulaciones.best.translation", "res://resultados/resultados_simulaciones.avg.translation", "res://resultados/resultados_simulaciones.duration.translation", "res://resultados/resultados_simulaciones.hidden.translation", "res://resultados/resultados_simulaciones.output.translation", "res://resultados/resultados_simulaciones.output.translation"]
 
 [params]
 

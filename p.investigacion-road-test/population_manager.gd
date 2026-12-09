@@ -55,6 +55,31 @@ func trigger_next_generation() -> void:
 func evolve_population() -> void:
 	previous_generation_cars.sort_custom(func(a, b): return a.fitness > b.fitness)
 
+func _get_car_activation_value(car: Node, prop_name: String, fallback: String) -> String:
+	if is_instance_valid(car) and prop_name in car:
+		var val := str(car.get(prop_name)).strip_edges()
+		if val != "":
+			return val
+	return fallback
+
+func _get_activations_from_population() -> Dictionary:
+	var hidden_act := "tanh"
+	var out1_act := "sigmoid"
+	var out2_act := "tanh"
+
+	for car in previous_generation_cars:
+		if is_instance_valid(car):
+			hidden_act = _get_car_activation_value(car, "func_activacion_oculta", hidden_act)
+			out1_act = _get_car_activation_value(car, "func_activacion_output_1", out1_act)
+			out2_act = _get_car_activation_value(car, "func_activacion_output_2", out2_act)
+			break
+
+	return {
+		"hidden": hidden_act,
+		"out1": out1_act,
+		"out2": out2_act
+	}
+
 func log_generation_stats(gen_number: int) -> void:
 	if previous_generation_cars.is_empty():
 		return
@@ -62,7 +87,6 @@ func log_generation_stats(gen_number: int) -> void:
 	var best_fit := -INF
 	var sum_fit := 0.0
 	var count := 0
-	var max_laps_gen := 0
 
 	for car in previous_generation_cars:
 		if is_instance_valid(car):
@@ -71,22 +95,27 @@ func log_generation_stats(gen_number: int) -> void:
 				best_fit = f
 			sum_fit += f
 			count += 1
-			if car.laps > max_laps_gen:
-				max_laps_gen = car.laps
 
 	var avg_fit := (sum_fit / count) if count > 0 else 0.0
+	var acts := _get_activations_from_population()
 
 	var file := FileAccess.open(csv_path, FileAccess.READ_WRITE)
 	if file:
 		file.seek_end()
 		var safe_name := simulation_name.replace('"', '""')
-		var line := '"%s",%d,%.2f,%.2f,%d,%.2f' % [
+		var safe_hidden := str(acts["hidden"]).replace('"', '""')
+		var safe_out1 := str(acts["out1"]).replace('"', '""')
+		var safe_out2 := str(acts["out2"]).replace('"', '""')
+
+		var line := '"%s",%d,%.2f,%.2f,%.2f,"%s","%s","%s"' % [
 			safe_name,
 			gen_number,
 			best_fit,
 			avg_fit,
-			max_laps_gen,
-			generation_timer
+			generation_timer,
+			safe_hidden,
+			safe_out1,
+			safe_out2
 		]
 		file.store_line(line)
 		file.close()
@@ -100,7 +129,7 @@ func _ensure_csv_header() -> void:
 	if not FileAccess.file_exists(csv_path):
 		var file := FileAccess.open(csv_path, FileAccess.WRITE)
 		if file:
-			file.store_line("simulation_name,generation,best_fitness,avg_fitness,max_laps,duration_sec")
+			file.store_line("simulation_name,generation,best_fitness,avg_fitness,duration_sec,hidden_activation,output_1_activation,output_2_activation")
 			file.close()
 
 func start_new_generation() -> void:

@@ -1,14 +1,16 @@
-simulation_name,generation,best_fitness,avg_fitness,max_laps,duration_sec
-"Primeros test",1,5031.73,629.10,0,9.15
-"Primeros test",2,9776.64,2793.95,0,16.10
-"Primeros test",3,9776.03,4757.67,0,30.01
-"Primeros test",4,9769.53,4086.57,0,30.01
-"Primeros test",5,30580.80,9553.80,0,30.01
-"Primeros test",6,30771.87,15235.90,0,30.00
-"Primeros test",7,32327.93,14143.71,0,30.00
-"Primeros test",8,32926.16,16553.43,0,30.00
-"Primeros test",9,33498.63,18461.68,0,30.00
-"Primeros test",10,34645.10,17389.96,0,30.00
-"Primeros test",11,34659.29,19802.60,0,30.00
-"Primeros test",12,35366.44,31383.26,0,30.01
-"Primeros test",13,35672.20,20076.88,0,30.01
+simulation_name,generation,best_fitness,avg_fitness,duration_sec,hidden_activation,output_1_activation,output_2_activation
+"Primeros test",1,5482.37,959.55,8.90,"tanh","sigmoid","tanh"
+"Primeros test",2,30260.75,5899.32,30.00,"tanh","sigmoid","tanh"
+"Primeros test",3,30972.85,16934.54,30.01,"tanh","sigmoid","tanh"
+"Primeros test",4,32105.25,20926.51,30.01,"tanh","sigmoid","tanh"
+"Primeros test",5,34096.92,20398.43,30.01,"tanh","sigmoid","tanh"
+"Primeros test",6,35301.56,34495.64,30.01,"tanh","sigmoid","tanh"
+"Primeros test",7,35492.90,19200.26,30.01,"tanh","sigmoid","tanh"
+"Primeros test",8,35571.15,25005.42,30.00,"tanh","sigmoid","tanh"
+"Primeros test",9,35688.41,31910.79,30.01,"tanh","sigmoid","tanh"
+"Primeros test",10,35786.71,31372.04,30.01,"tanh","sigmoid","tanh"
+"Primeros test",11,35857.11,18912.86,30.01,"tanh","sigmoid","tanh"
+"Primeros test",12,35871.93,23421.33,30.01,"tanh","sigmoid","tanh"
+"Primeros test",13,35909.93,25809.00,30.01,"tanh","sigmoid","tanh"
+"Primeros test",14,35917.87,20055.84,30.01,"tanh","sigmoid","tanh"
+"Primeros test",15,35951.70,29406.61,30.01,"tanh","sigmoid","tanh"

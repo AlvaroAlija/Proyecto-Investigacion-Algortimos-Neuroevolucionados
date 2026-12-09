@@ -13,7 +13,6 @@ var bias_output = []
 var ray_max_length := 500.0 
 var track_curve: Curve2D = null 
 
-
 var current_checkpoint := 0
 var total_checkpoints := 7 
 var checkpoint_reward := 1000.0
@@ -21,10 +20,15 @@ var laps := 0
 
 @export var car_sprites: Array[Texture2D]
 
+@export var func_activacion_oculta: String = "tanh"
+@export var func_activacion_output_1: String = "sigmoid"
+@export var func_activacion_output_2: String = "tanh"
+
 func _ready() -> void:
 	if weights_hidden.is_empty():
 		init_random_brain()
-	$Sprite2D.texture = car_sprites.pick_random()
+	if not car_sprites.is_empty():
+		$Sprite2D.texture = car_sprites.pick_random()
 
 func _physics_process(delta: float) -> void:
 	if not is_alive:
@@ -83,13 +87,37 @@ func init_random_brain() -> void:
 			row.append(randf_range(-1.0, 1.0))
 		weights_output.append(row)
 
+func _apply_activation(x: float, func_name: String, fallback: String) -> float:
+	var clean := func_name.strip_edges().to_lower()
+	if clean == "":
+		clean = fallback.to_lower()
+
+	match clean:
+		"tanh":
+			return tanh(x)
+		"sigmoid", "logistic":
+			if x >= 0.0:
+				return 1.0 / (1.0 + exp(-x))
+			else:
+				var e := exp(x)
+				return e / (1.0 + e)
+		"relu":
+			return max(0.0, x)
+		"leaky_relu", "leakyrelu":
+			return x if x > 0.0 else 0.01 * x
+		"linear", "identity":
+			return x
+		_:
+			push_warning("Función de activación desconocida '%s', usando '%s'" % [func_name, fallback])
+			return _apply_activation(x, fallback, "tanh")
+
 func neural_network_forward(inputs: Array) -> Array:
 	var hidden = []
 	for i in range(weights_hidden.size()):
 		var sum = bias_hidden[i]
 		for j in range(inputs.size()):
 			sum += inputs[j] * weights_hidden[i][j]
-		hidden.append(tanh(sum))
+		hidden.append(_apply_activation(sum, func_activacion_oculta, "tanh"))
 
 	var outputs = []
 	for i in range(weights_output.size()):
@@ -97,10 +125,10 @@ func neural_network_forward(inputs: Array) -> Array:
 		for j in range(hidden.size()):
 			sum += hidden[j] * weights_output[i][j]
 		if i == 0:
-			outputs.append(1.0 / (1.0 + exp(-sum)))
+			outputs.append(_apply_activation(sum, func_activacion_output_1, "sigmoid"))
 		else:
-			outputs.append(tanh(sum))
-		
+			outputs.append(_apply_activation(sum, func_activacion_output_2, "tanh"))
+
 	return outputs
 
 func reach_checkpoint(index: int) -> void:
