@@ -15,7 +15,7 @@ size = Vector2(114, 239)
 [node name="car" type="CharacterBody2D" unique_id=1198216557 groups=["cars"]]
 collision_layer = 2
 script = ExtResource("1_uoj53")
-car_sprites = [ExtResource("2_uoj53"), ExtResource("3_mjudg"), ExtResource("4_lpol0"), ExtResource("5_u5era"), ExtResource("6_uhg3g"), ExtResource("7_tssvf"), ExtResource("8_2s4w4")]
+car_sprites = Array[Texture2D]([ExtResource("2_uoj53"), ExtResource("3_mjudg"), ExtResource("4_lpol0"), ExtResource("5_u5era"), ExtResource("6_uhg3g"), ExtResource("7_tssvf"), ExtResource("8_2s4w4")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383551095]
 position = Vector2(-1, 2.5)
@@ -28,19 +28,40 @@ scale = Vector2(5, 5)
 texture = ExtResource("2_uoj53")
 
 [node name="rays" type="Node2D" parent="." unique_id=32413136]
+position = Vector2(-1, 0)
 
-[node name="Ray_0" type="RayCast2D" parent="rays" unique_id=1848384691]
+[node name="Ray_1" type="RayCast2D" parent="rays" unique_id=1848384691]
 target_position = Vector2(500, 0)
 collide_with_areas = true
 
-[node name="Ray_45" type="RayCast2D" parent="rays" unique_id=134994620]
+[node name="Ray_2" type="RayCast2D" parent="rays" unique_id=702616410]
+target_position = Vector2(461.94, -191.34)
+collide_with_areas = true
+
+[node name="Ray_3" type="RayCast2D" parent="rays" unique_id=134994620]
 target_position = Vector2(353.55, -353.55)
+collide_with_areas = true
 
-[node name="Ray_90" type="RayCast2D" parent="rays" unique_id=364840936]
+[node name="Ray_4" type="RayCast2D" parent="rays" unique_id=352184449]
+target_position = Vector2(191.34, -461.94)
+collide_with_areas = true
+
+[node name="Ray_5" type="RayCast2D" parent="rays" unique_id=364840936]
 target_position = Vector2(0, -500)
+collide_with_areas = true
 
-[node name="Ray_135" type="RayCast2D" parent="rays" unique_id=1839628110]
+[node name="Ray_6" type="RayCast2D" parent="rays" unique_id=633054939]
+target_position = Vector2(-191.34, -461.94)
+collide_with_areas = true
+
+[node name="Ray_7" type="RayCast2D" parent="rays" unique_id=1839628110]
 target_position = Vector2(-353.55, -353.55)
+collide_with_areas = true
 
-[node name="Ray_180" type="RayCast2D" parent="rays" unique_id=1169924724]
+[node name="Ray_8" type="RayCast2D" parent="rays" unique_id=1835077246]
+target_position = Vector2(-461.94, -191.34)
+collide_with_areas = true
+
+[node name="Ray_9" type="RayCast2D" parent="rays" unique_id=1169924724]
 target_position = Vector2(-500, 0)
+collide_with_areas = true

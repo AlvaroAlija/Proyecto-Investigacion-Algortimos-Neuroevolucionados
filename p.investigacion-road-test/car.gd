@@ -30,14 +30,18 @@ func _physics_process(delta: float) -> void:
 	if not is_alive:
 		return
 
-	var ray_0 = get_sensor_distance($rays/Ray_0)
-	var ray_45 = get_sensor_distance($rays/Ray_45)
-	var ray_90 = get_sensor_distance($rays/Ray_90)
-	var ray_135 = get_sensor_distance($rays/Ray_135)
-	var ray_180 = get_sensor_distance($rays/Ray_180)
+	var ray_1 = get_sensor_distance($rays/Ray_1)
+	var ray_2 = get_sensor_distance($rays/Ray_2)
+	var ray_3 = get_sensor_distance($rays/Ray_3)
+	var ray_4 = get_sensor_distance($rays/Ray_4)
+	var ray_5 = get_sensor_distance($rays/Ray_5)
+	var ray_6 = get_sensor_distance($rays/Ray_6)
+	var ray_7 = get_sensor_distance($rays/Ray_7)
+	var ray_8 = get_sensor_distance($rays/Ray_8)
+	var ray_9 = get_sensor_distance($rays/Ray_9)
 	var actual_speed = velocity.length() / max_speed
 
-	var inputs = [ray_0, ray_45, ray_90, ray_135, ray_180, actual_speed]
+	var inputs = [ray_1, ray_2, ray_3, ray_4, ray_5, ray_6, ray_7, ray_8, ray_9, actual_speed]
 
 	var outputs = neural_network_forward(inputs)
 	var acceleration_output = outputs[0]
@@ -63,10 +67,10 @@ func get_sensor_distance(ray: RayCast2D) -> float:
 func init_random_brain() -> void:
 	weights_hidden = []
 	bias_hidden = []
-	for i in range(4):
+	for i in range(8):
 		bias_hidden.append(randf_range(-1.0, 1.0))
 		var row = []
-		for j in range(6):
+		for j in range(10):
 			row.append(randf_range(-1.0, 1.0))
 		weights_hidden.append(row)
 
@@ -75,7 +79,7 @@ func init_random_brain() -> void:
 	for i in range(2):
 		bias_output.append(randf_range(-1.0, 1.0))
 		var row = []
-		for j in range(4):
+		for j in range(8):
 			row.append(randf_range(-1.0, 1.0))
 		weights_output.append(row)
 

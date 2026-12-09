@@ -1,0 +1,14 @@
+simulation_name,generation,best_fitness,avg_fitness,max_laps,duration_sec
+"Primeros test",1,5031.73,629.10,0,9.15
+"Primeros test",2,9776.64,2793.95,0,16.10
+"Primeros test",3,9776.03,4757.67,0,30.01
+"Primeros test",4,9769.53,4086.57,0,30.01
+"Primeros test",5,30580.80,9553.80,0,30.01
+"Primeros test",6,30771.87,15235.90,0,30.00
+"Primeros test",7,32327.93,14143.71,0,30.00
+"Primeros test",8,32926.16,16553.43,0,30.00
+"Primeros test",9,33498.63,18461.68,0,30.00
+"Primeros test",10,34645.10,17389.96,0,30.00
+"Primeros test",11,34659.29,19802.60,0,30.00
+"Primeros test",12,35366.44,31383.26,0,30.01
+"Primeros test",13,35672.20,20076.88,0,30.01

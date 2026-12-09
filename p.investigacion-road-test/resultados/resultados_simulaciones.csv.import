@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ckgtvpicoupsb"
+
+[deps]
+
+files=["res://resultados/resultados_simulaciones.generation.translation", "res://resultados/resultados_simulaciones.best.translation", "res://resultados/resultados_simulaciones.avg.translation", "res://resultados/resultados_simulaciones.max.translation", "res://resultados/resultados_simulaciones.duration.translation"]
+
+source_file="res://resultados/resultados_simulaciones.csv"
+dest_files=["res://resultados/resultados_simulaciones.generation.translation", "res://resultados/resultados_simulaciones.best.translation", "res://resultados/resultados_simulaciones.avg.translation", "res://resultados/resultados_simulaciones.max.translation", "res://resultados/resultados_simulaciones.duration.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

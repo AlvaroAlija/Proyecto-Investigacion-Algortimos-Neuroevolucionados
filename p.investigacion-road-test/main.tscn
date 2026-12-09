@@ -24,6 +24,7 @@ layout_mode = 2
 [node name="population_manager" type="Node" parent="." unique_id=266774833]
 script = ExtResource("1_ig7tw")
 car_scene = ExtResource("2_0xm2m")
+simulation_name = "Primeros test"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=551020166]
 position = Vector2(1133, -793)
