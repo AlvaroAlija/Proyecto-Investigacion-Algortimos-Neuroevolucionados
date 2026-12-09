@@ -16,6 +16,7 @@ size = Vector2(114, 239)
 collision_layer = 2
 script = ExtResource("1_uoj53")
 car_sprites = Array[Texture2D]([ExtResource("2_uoj53"), ExtResource("3_mjudg"), ExtResource("4_lpol0"), ExtResource("5_u5era"), ExtResource("6_uhg3g"), ExtResource("7_tssvf"), ExtResource("8_2s4w4")])
+func_activacion_oculta = "relu"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383551095]
 position = Vector2(-1, 2.5)
